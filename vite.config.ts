@@ -7,6 +7,7 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss()],
+    base: mode === 'production' ? '/amazon-fba-fee-calculator-pro/' : '/',
     // no environment variables needed for AI; remove GEMINI_API_KEY injection
     resolve: {
       alias: {
